@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'com.blackjackcoach.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.blackjackcoach.app'
+        minSdk 24
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.${runNumber}"
+    }
+
+    // A fixed signing key, so each new build installs as an update over the old one
+    // (and keeps your chips and stats).
+    signingConfigs {
+        release {
+            storeFile file('release.jks')
+            storePassword 'blackjack'
+            keyAlias 'blackjack'
+            keyPassword 'blackjack'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
